@@ -33,4 +33,7 @@ The ARC Challenge repos were mothballed and the work continues here. Ported byte
   Accuracy success 49/64 vs 3/64 for I1; undecayed 29/43 vs 0/43; 16 directions per layer; but 14% of ARC fidelity and the
   update's own subspace is not recovered (E1 fails). Same method as `../mzc_toolkit/chained_subspaces`.
 
-Not ported (still only in canary `phase2/harness/`): `pr_probe.py` (participation ratio, grid 4) and `scale_mode_probe.py`.
+Also ported byte-for-byte (2026-12-16, canary commits 6d94ff7 and 50a2e36), with results in `results/`:
+- `pr_probe.py` / `results/pr_probe.json`: participation ratio of the pre-activation covariance per layer, grid-4 nets vs their inits. PR falls from 290 (init, layer 2) to 9-16 in every trained net (about C-1 directions) but does not track the chain's coherent shortfall the way decay does.
+- `scale_mode_probe.py` / `results/scale_mode_probe.json`: activation-norm fluctuation V_L is 13-20x larger in trained nets (0.39-0.59) than in their inits (0.030), but does not track the shortfall (Spearman -0.32 vs 0.93 for -ln alpha).
+Both need a GPU, `~/rosetta_data/mzc_grid4*`, and `train/train_mlp_batched.py`; they were not re-run on port.

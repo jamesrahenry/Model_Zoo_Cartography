@@ -4,14 +4,13 @@
 
 *Started 2026-08-10.*
 
-**Current disposition (James, 2026-11-16): PARKED.** MZC is a follow-up to the completed ARC
-research line; it may be picked up later, but no experiment, paper sprint or submission is active.
-The plans and dated results below are preserved for a future status refresh, not instructions to
-resume work. ARC Phase 2 is complete and no competition submission was made.
+**Current disposition (James, 2026-12-16): ACTIVE again.** Unparked after the ARC Challenge repos were
+mothballed; the complete ARC chain work now lives in `arc_chain/`. The 2026-11-16 parking is superseded. Resumption order:
+(1) the F5 correspondence-scramble control (`census/procrustes_scramble.py`), (2) reconcile this README / `paper/DRAFT.md`
+with the later experiments in `FINDINGS.md`, (3) further lines from the ARC write-up (weights-only extraction, live-quarter
+structure). ARC Phase 2 is complete and no competition submission was made; MZC does not reopen it.
 
-*Updated: 2026-12-16 18:02 UTC.* The ARC canary work (M1, M2 and I4 preregistrations, scripts and results) was
-ported into `arc_chain/` when the ARC Challenge repos were mothballed, so this repo now holds the complete record.
-The project stays parked until it is picked up again.
+*Updated: 2026-12-16 UTC.* Hopper task t4b9971d4 (in progress).
 
 Where does training leave a signature in a deep MLP, relative to the statistical
 skeleton the same architecture has before any training at all?
