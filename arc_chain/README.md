@@ -16,3 +16,21 @@ and grid preregistrations live in `../grid/` and `../train/`; this directory hol
 Inputs: per-net JSONs and seed-0 weights from `grid/run_grid.py` (default `~/rosetta_data/mzc_grid*`), and the frozen
 estimator (the archive graded as #331937, flopscope 0.12.3), passed by path where a script needs it. Scripts that import
 the estimator take its location as an argument or `sys.path` entry; nothing here modifies it.
+
+## Ported from the ARC canary repo (2026-12-16 17:58 UTC)
+
+The ARC Challenge repos were mothballed and the work continues here. Ported byte-for-byte from
+`arc-whitebox-canary/phase2/` (private; commits in parentheses), so preregistration SHA-256s still match:
+
+- `prereg/M1_PREREG_MARIUS_ON_TRAINED.md` (465d825; sha256 `8ac6a4ae...`), `prereg/M2_PREREG_MARIUS_HEADS_OFF.md` (558c871),
+  `prereg/I4_PREREG_CHAINED_EXTRACTION.md` (b9e6214) — all committed before their runs.
+- `marius_m1_analysis.py` + `results/marius_m1_results.json` (34410de): Marius Binner's public estimator (#337501, MIT) vs our
+  frozen chain on 36 trained grid-4 nets. Controls pass (1e-8); coherent failure; 7-44x our chain's error in every cell
+  (M2 criterion fails narrowly at 7.4x in one cell); error large at every decay level (M4 fails, Spearman 0.37).
+- `marius_variant_runner.py` (558c871): runner that switches his learned heads off using his own ablation logic. **M2 was
+  preregistered and the runner written, but no M2 result was ever produced.** Needs his submission folder passed as an argument.
+- `i4_chained_extraction.py` + `results/i4_chained_extraction_summary.json` (dda58e8): chained prefix/suffix-product subspaces.
+  Accuracy success 49/64 vs 3/64 for I1; undecayed 29/43 vs 0/43; 16 directions per layer; but 14% of ARC fidelity and the
+  update's own subspace is not recovered (E1 fails). Same method as `../mzc_toolkit/chained_subspaces`.
+
+Not ported (still only in canary `phase2/harness/`): `pr_probe.py` (participation ratio, grid 4) and `scale_mode_probe.py`.

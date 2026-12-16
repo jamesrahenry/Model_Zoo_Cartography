@@ -1,0 +1,28 @@
+{
+ "E1": {
+  "n_undecayed": 11,
+  "median_cap_chain": 0.47071564197540283,
+  "median_cap_layer": 0.43110258380572003,
+  "evaluable": true,
+  "passed": false
+ },
+ "E2": {
+  "n": 64,
+  "success_rate": 0.765625,
+  "evaluable": true,
+  "passed": true
+ },
+ "E3": {
+  "n": 58,
+  "share_reaching": 0.13793103448275862,
+  "evaluable": true,
+  "passed": false
+ },
+ "E4": {
+  "n": 43,
+  "success_rate": 0.6744186046511628,
+  "evaluable": true,
+  "passed": true
+ },
+ "post_hoc_detail": "k_chain (smallest k restoring 95% accuracy) over 64 dependent nets: 8:2, 16:34, 32:8, 64:5, 128:4, 256:8, 512:3; init-based k_init: 16 in 38 nets, 32 in 17; random-subspace control median 1024. Success by alpha group: alpha<=0.6 11/11, mid 9/10, alpha>=0.95 29/43 (I1: 2/11, 1/10, 0/43). Capture of the true update subspace is NOT better than per-layer (0.47 vs 0.43 undecayed; 0.62/0.69 all nets): the chained subspaces preserve accuracy without recovering Delta's directions, plausibly the propagated class-code subspace (PR about C-1) that Davis (18303) and our PR probe describe. Fidelity (eps, dependent nets with chain, n=58, chain's own median error 0.0060): at k=16/32/64/128/256/512 median eps chained .877/.792/.689/.495/.216/.038 vs init-based .718/.468/.346/.195/.074/.013, I1 .990/.984/.963/.877/.659/.128, I2 1.0/1.0/1.0/.996/.900/.295; only 8 of 58 (14%) reach the chain's error before keeping everything. Caveat: the accuracy success rule is lenient (k_init is 16 for most nets, cap 32); GMM tasks only; the first extractor result that beats a random subspace by a wide margin, weights only."
+}
