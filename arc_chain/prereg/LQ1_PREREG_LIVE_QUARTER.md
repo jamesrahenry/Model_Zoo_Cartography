@@ -35,3 +35,8 @@ beyond the 17 nets. LQ3 fails with LQ1-2 passing: the live set moves between lay
 
 ## Commitments
 Failed predictions are listed first. No threshold changes after seeing data; deviations labelled. Stage B is not run until Stage A is reported.
+
+## Amendment 1 (2026-12-16 UTC, before Stage A was run)
+The LQ2 init control needs the chain's prediction on each init, and only one init (seed 777) has one; running the chain on 72 inits is not part of Stage A. The LQ2 init control is therefore
+dropped from Stage A (LQ2's trained-net criterion is unchanged) and is evaluated on the seed-777 init only if its prediction files are at hand, labelled n=1. For the inits, the live set and
+dead fraction (LQ1, LQ3, LQ4 controls) come from a CPU forward on 4096 N(0, I) inputs, not from stored truth. Nothing else changes.
