@@ -4,6 +4,15 @@
 
 *Started 2026-08-10.*
 
+**Current disposition (James, 2026-11-16): PARKED.** MZC is a follow-up to the completed ARC
+research line; it may be picked up later, but no experiment, paper sprint or submission is active.
+The plans and dated results below are preserved for a future status refresh, not instructions to
+resume work. ARC Phase 2 is complete and no competition submission was made.
+
+*Updated: 2026-12-16 18:02 UTC.* The ARC canary work (M1, M2 and I4 preregistrations, scripts and results) was
+ported into `arc_chain/` when the ARC Challenge repos were mothballed, so this repo now holds the complete record.
+The project stays parked until it is picked up again.
+
 Where does training leave a signature in a deep MLP, relative to the statistical
 skeleton the same architecture has before any training at all?
 
@@ -30,12 +39,11 @@ MZC is the missing middle: build the population ARC's write-up says is needed, u
 AMC's census tooling (on both weights and activations) to ask where training deviates
 from the random-init baseline ARC already knows how to compute analytically.
 
-If this finds a real, structurally-detectable signature, ARC's Phase 2 (per its own
-write-up) inherits a usable trained-network null-model check for free. That is a nice
-outcome but not the goal — the goal is the AMC question: can pre-inference structure
-predict where concepts will form once inference starts.
+The proposed follow-up uses ARC's archived analytic machinery to study trained networks. It does
+not reopen ARC Phase 2 or imply a new challenge entry. The longer-term question is whether
+pre-inference structure predicts where concepts form; MZC remains parked.
 
-## Plan
+## Historical Plan — Parked
 
 1. **`train/`** — train many depth-32/width-256, He-Gaussian-init, bias-free-ReLU MLPs
    (ARC's exact Phase-1 architecture) as classifiers. No skip connections, no
@@ -74,11 +82,9 @@ pending adaptations.
 
 ## Status
 
-*Updated: 2026-09-07 20:54 UTC. All planned Phase-1 local phases complete;
-paper in external review (v0.14). Phase-2 architecture-generality MVP landed
-(88 nets @ ARC's actual 1024×16 spec, C-sweep only); breadth work (width,
-depth, task, weight decay, seed parity) scoped, not yet run — see
-`notes/2026-09-06_mzc-phase2-sweep-scope.md`.*
+**PARKED (James, 2026-11-16).** No active research or submission campaign. If resumed, reconcile
+the draft with the later experiments in `FINDINGS.md` and the task notes before choosing new work.
+The September corpus/draft snapshot below is historical; it does not summarize all later results.
 
 Corpus: **1,569 trained nets, 69 families** (Phase-1 architecture: width
 256, depth 32) — widths 64–512, depths 8–64, GMM C ∈ {2..72} with separation
