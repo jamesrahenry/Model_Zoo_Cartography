@@ -35,8 +35,8 @@ for k, f in enumerate(files):
     if os.path.exists(f"{ud}/DONE"): continue
     if a.resume and os.path.exists(f"{a.resume}/units/{uid}/DONE"): shutil.copytree(f"{a.resume}/units/{uid}", ud, dirs_exist_ok=True); continue
     os.makedirs(ud, exist_ok=True)
-    p = hf_hub_download(a.repo, f, repo_type="dataset"); z = np.load(p); Wt = [torch.tensor(z[f"w{l}"], device=dev, dtype=torch.float32) for l in range(D_)]
+    tmp = os.path.join(os.environ.get("TMPDIR", "/tmp"), "lq1b_dl"); p = hf_hub_download(a.repo, f, repo_type="dataset", local_dir=tmp); z = np.load(p); Wt = [torch.tensor(z[f"w{l}"], device=dev, dtype=torch.float32) for l in range(D_)]
     L0, _ = tb.init_stacked(W_, D_, 10, [int(net.split("_")[1])]); Wi = [L0[l][0].to(dev) for l in range(D_)]
     S = np.stack([stats(Wt, Xn), stats(Wt, Xt), stats(Wi, Xn), stats(Wi, Xt)])
     np.savez(f"{ud}/stats.npz", stats=S); open(f"{ud}/DONE", "w").write("ok")
-    os.remove(p); print(f"[{k + 1}/{len(files)}] {uid} {time.time() - t0:.0f}s", flush=True)
+    del z; os.remove(p); print(f"[{k + 1}/{len(files)}] {uid} {time.time() - t0:.0f}s", flush=True)
