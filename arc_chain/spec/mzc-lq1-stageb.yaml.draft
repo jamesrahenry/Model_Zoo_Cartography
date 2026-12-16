@@ -1,0 +1,18 @@
+# DRAFT, not live (the .draft suffix keeps it out of any runner). To submit: fill MZC_REF with the pushed commit that holds arc_chain/lq1_stage_b.py,
+# set a fresh UTC id, copy to Rosetta_Compute/jobs/<id>.yaml on main. Pushing starts the job within ~1 min: only after PRH confirms the pod is clear and James says go.
+id: 20261217-0000-mzc-lq1-stageb
+description: "MZC LQ1 Stage B: per-neuron activation stats of 72 grid-4 nets and their inits, 2^18 N(0,I) + 2^18 task inputs (live-quarter preregistration)"
+gpu: true
+gpu_mem_gb: 12
+timeout_min: 120
+max_retries: 2
+priority: 50
+env:
+  MZC_REF: "FILL_WITH_PINNED_COMMIT_SHA"      # jamesrahenry/Model_Zoo_Cartography (public)
+cmd: |
+  set -euo pipefail
+  W="${TMPDIR:-/tmp}/code_$JOB_ID"; mkdir -p "$W" "$JOB_OUT/lq1b"
+  bash jobs/lib/fetch_code.sh https://github.com/jamesrahenry/Model_Zoo_Cartography.git "$MZC_REF" "$W/mzc"
+  cd "$W/mzc"
+  python -u arc_chain/lq1_stage_b.py --out "$JOB_OUT/lq1b" --resume "$JOB_RESUME/lq1b" 2>&1 | python -u "$OLDPWD/jobs/lib/ts.py"
+outputs: [lq1b]
