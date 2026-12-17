@@ -7,6 +7,9 @@
 > Older statements get superseded by newer dated notes. Scope is narrow: bias-free ReLU MLPs (mostly 256 x 32 and 1024 x 16), mostly Gaussian-mixture tasks, Adam/AdamW.
 > The Zenodo DOI is a **v0.12 snapshot of the August 2026 draft** and does not contain `arc_chain/` or `mzc_toolkit/`; cite the repository and a commit hash for later material.
 
+> **Made with AI.** Most of the code, analyses, preregistrations and notes in this repository were written and run by Claude (Anthropic) through Claude Code, under James Henry's direction; commits carry a \`Co-Authored-By: Claude\` trailer. James chooses the questions and directions and decides what is kept.
+> AI-written code and analyses can contain mistakes, so treat results as research in progress and check anything you depend on. Where a number matters, the script that produced it and its preregistration are linked from the relevant note.
+
 **Question.** Where does training leave a signature in a deep MLP, relative to the statistical skeleton the same architecture has before any training?
 
 **Origin.** ARC's White-Box Estimation Challenge asked for output statistics of *random*-weight (He-Gaussian, bias-free ReLU) MLPs; random-weight moment propagation is an analytic null model of an untrained net. MZC trains populations of nets at ARC's architectures (everything fixed except training) and compares them with that null, using manifold-census tooling (eigenspectra, Marchenko-Pastur floor, feature tracking) on weights and activations. The ARC challenge is over and MZC does not reopen it.
