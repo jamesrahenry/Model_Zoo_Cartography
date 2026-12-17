@@ -285,6 +285,7 @@ notes:
 Scrambling net j's fit-half rows within class (class means preserved to 1e-13) leaves 0.83-0.85 (92% of it); a full scramble still reads 0.54-0.62, and
 the init control's 0.38 is itself a floor (init scrambled 0.37). So F5's reliable content is class-level geometry shared by same-task twins, on top of a high
 Procrustes floor for low-rank activations. Note `notes/2026-12-16_f5-correspondence-scramble-result.md`; instrument `census/procrustes_scramble.py`.
+Follow-up (2026-12-17, `notes/2026-12-17_f5-spectrum-matched-null-result.md`): a spectrum-matched surrogate reproduces the floor (0.61 vs full-scramble 0.606); trained twins sit 0.29 above it; a rotation fit on one twin pair does not transfer to a third net (0.045, chance 0.035); cross-task pairs read at the floor.
 
 ## F6. The expressivity wall: sharp, with a fixed mid-net code ceiling
 
