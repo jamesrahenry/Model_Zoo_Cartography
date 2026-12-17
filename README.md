@@ -56,14 +56,14 @@ The `outcome` label (`converged` / `partial` / `stalled`) is per net in its prov
 Heavy data lives on HF; this repo holds code, notes and small result JSONs. `train/corpus_io.py` re-downloads pruned nets; restore the per-net analysis files with:
 \`hf download james-ra-henry/MZC-Corpus --repo-type dataset --include "analysis/*" --local-dir . && rsync -a analysis/ ./ && rm -rf analysis/\`
 
-## What we think we know (each with a note and caveats)
+## What we think we know (one page per claim, with evidence tier and caveats: [docs/findings/](docs/findings/README.md))
 
-- **Input layer carries task rank** (Phase-1, September digest F1): input-layer significant dimensions = C - 1 for C-class tasks, at every separation tested; weight decay >= 0.3 hides it from the fixed-floor counter.
-- **Expressivity wall** (F6): convergence falls from 1.00 (C <= 25) to 0.00 (C = 50) at width 256; mid-net code saturates near 14 effective dimensions.
-- **Training leaves a cross-layer relay** and shrinks the random bulk by AdamW's closed-form factor (ARC chain work, `arc_chain/`).
-- **"Live quarter"** (`arc_chain/LQ1_*_RESULTS.md`): deep random nets are already ~47% "off" at the last layer; training takes it to ~71-80%; the live set is a property of the weights and is not carried neuron-to-neuron between layers.
-- **HTSR/SETOL alpha** (`arc_chain/AL1_RESULTS.md`, `AL2_RESULTS.md`): the weight-spectrum tail exponent tracks update size and the relay score; SETOL's ERG condition depends on the scale convention and was not reproduced.
-- **Procrustes overlap between same-task twins is mostly floor plus class-level geometry** (`notes/2026-12-16_*`, `notes/2026-12-17_f5-*`): a spectrum-matched null reads 0.61 against 0.90 for twins; rotations are pair-private.
+- **[Input layer carries task rank](docs/findings/01-input-layer-rank-law.md)** (Phase-1, September digest F1): input-layer significant dimensions = C - 1 for C-class tasks, at every separation tested; weight decay >= 0.3 hides it from the fixed-floor counter.
+- **[Expressivity wall](docs/findings/02-expressivity-wall.md)** (F6): convergence falls from 1.00 (C <= 25) to 0.00 (C = 50) at width 256; mid-net code saturates near 14 effective dimensions.
+- **[Training leaves a cross-layer relay](docs/findings/03-relay-and-bulk-shrinkage.md)** and shrinks the random bulk by AdamW's closed-form factor (ARC chain work, `arc_chain/`).
+- **["Live quarter"](docs/findings/04-live-quarter.md)** (`arc_chain/LQ1_*_RESULTS.md`): deep random nets are already ~47% "off" at the last layer; training takes it to ~71-80%; the live set is a property of the weights and is not carried neuron-to-neuron between layers.
+- **[HTSR/SETOL alpha](docs/findings/05-htsr-setol-alpha.md)** (`arc_chain/AL1_RESULTS.md`, `AL2_RESULTS.md`): the weight-spectrum tail exponent tracks update size and the relay score; SETOL's ERG condition depends on the scale convention and was not reproduced.
+- **[Procrustes overlap between same-task twins is mostly floor plus class-level geometry](docs/findings/06-procrustes-overlap.md)** (`notes/2026-12-16_*`, `notes/2026-12-17_f5-*`): a spectrum-matched null reads 0.61 against 0.90 for twins; rotations are pair-private.
 
 Plan of record: `notes/2026-12-17_h200-test-plan.md`.
 
