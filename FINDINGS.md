@@ -274,6 +274,11 @@ methodology and tables:
 notes:
 `notes/2026-08-13_mzc-eigenspace-overlap-reply.md`.*
 
+**Addendum 2026-12-16 (correspondence-scramble control, P4 §3.7 transplant):** the 0.90-at-depth twin number is only partly sample-correspondence.
+Scrambling net j's fit-half rows within class (class means preserved to 1e-13) leaves 0.83-0.85 (92% of it); a full scramble still reads 0.54-0.62, and
+the init control's 0.38 is itself a floor (init scrambled 0.37). So F5's reliable content is class-level geometry shared by same-task twins, on top of a high
+Procrustes floor for low-rank activations. Note `notes/2026-12-16_f5-correspondence-scramble-result.md`; instrument `census/procrustes_scramble.py`.
+
 ## F6. The expressivity wall: sharp, with a fixed mid-net code ceiling
 
 At fixed budget (20k steps), convergence fraction vs C is a sharp transition:
