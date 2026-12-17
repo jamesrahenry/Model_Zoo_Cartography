@@ -25,12 +25,36 @@
 | `notes/`, `FINDINGS.md` | Dated working notes; the findings digest (September, partly superseded: read its "Later results" first) |
 | `paper/` | August-September draft, never submitted, not current |
 
-## Data (Hugging Face: `james-ra-henry/MZC-Corpus`, public)
+## The zoo (Hugging Face: `james-ra-henry/MZC-Corpus`, public; 2,455 corpus nets + 516 grid nets)
 
-- **Phase-1 shape (width 256, depth 32):** 1,569 trained nets in 69 families (widths 64-512, depths 8-64, GMM C = 2..72, whitened MNIST / Fashion-MNIST, several budgets and learning rates).
-- **ARC Phase-2 shape (width 1024, depth 16):** 336 nets in 32 `p2_w1024_d16_*` corpus families (GMM class sweeps, two weight-decay arms, C-wall families; 8-16 seeds per config), plus nets from four preregistered grids under `grid/` (steps x weight decay, seeds; per-net analysis records for all, weights for a subset: all 72 nets of grid 4, seed-0 or fewer elsewhere). GMM tasks only at this shape.
-- Heavy data lives on HF; this repo holds code, notes and small result JSONs. `train/corpus_io.py` re-downloads pruned nets; `analysis/` restores the per-net analysis files:
-  `hf download james-ra-henry/MZC-Corpus --repo-type dataset --include "analysis/*" --local-dir . && rsync -a analysis/ ./ && rm -rf analysis/`
+Every net is a bias-free ReLU MLP (`x @ W`, He-Gaussian init, no norm or skip layers), trained as a classifier with Adam/AdamW; weights and full per-net provenance (task, hyperparameters, seed, outcome, accuracy) are on HF, never in git. Most nets also store their init.
+The `outcome` label (`converged` / `partial` / `stalled`) is per net in its provenance; "conv." below is the share labelled `converged`. All tasks are Gaussian mixtures (GMM, whitened, separation 3.0 unless noted) except the real-data rows.
+
+**Corpus (`corpus/<family>/`)**
+
+| Group | Families | Nets | Shape(s) | What varies | Purpose | Conv. |
+|---|---|---|---|---|---|---|
+| Class-count sweep | 16 | 322 | 256 x 32 | C = 2..50 | where the input layer's rank law and the expressivity wall sit | 72% |
+| Separation dial | 4 | 80 | 256 x 32 | separation 1.5-6.0, C = 10 | task difficulty vs structure amplitude | 96% |
+| Weight-decay sweep | 6 | 139 | 256 x 32 | wd 0.01-1.0, C = 10 | decay shrinks the random bulk (F7) | 100% |
+| Width / wall / budget series | 34 | 800 | 64-512 x 32 | width, C 5-72, lr 3e-5..3e-4, 20k-200k steps | does the wall move with width, lr and budget | 55% |
+| Depth series | 7 | 176 | 256 x 8-64 | depth, lr, steps | depth effects, training at extreme depth | 59% |
+| Real data | 2 | 52 | 256 x 32 | whitened MNIST, Fashion-MNIST | check beyond Gaussian mixtures | 0% (all partial) |
+| Frozen-layer compensation | 34 | 544 | 256 x 32 | which layer is frozen at init | does training compensate for a frozen layer | 94% |
+| ARC Phase-2 shape | 35 | 342 | 1024 x 16 | C = 2..55, wd 0-0.3, lr, wall families | ARC's actual architecture: class sweeps and the C-wall | 79% |
+
+**Preregistered grids (`grid/` on HF; 1024 x 16 unless noted; per-net analysis records for all, weights for a subset)**
+
+| Grid | Nets (weights on HF) | Design | Purpose |
+|---|---|---|---|
+| 1 | 210 (35) | 7 weight-decay levels (0-1.0) x C in {2, 5, 10, 25, 50}, 6 seeds, 20k steps | remnant / decay law (preregistration P1-P5) |
+| 2 | 162 (27) | 9 rows: 512x16 (GMM, MNIST, Fashion), 1024x8, 1024x24, lr 1e-4..1e-3, 5k-60k steps | does the law generalise (Q1-Q5) |
+| 3 | 72 (9) | 3 training lengths x decay levels, 8 seeds | decouple decay from training time (H1-H5) |
+| 4 | 72 (72) | same 9 cells, fresh seeds, every net's weights saved | chain error vs decay or update size (K1-K4); basis of the live-quarter and alpha analyses |
+
+(Only seed 0 of each grid cell had weights saved in grids 1-3, hence the gap between nets and weights. The 2,455 corpus nets include the 1,569 counted in the September digest plus later families; the older digest numbers are historical.)
+Heavy data lives on HF; this repo holds code, notes and small result JSONs. `train/corpus_io.py` re-downloads pruned nets; restore the per-net analysis files with:
+\`hf download james-ra-henry/MZC-Corpus --repo-type dataset --include "analysis/*" --local-dir . && rsync -a analysis/ ./ && rm -rf analysis/\`
 
 ## What we think we know (each with a note and caveats)
 
