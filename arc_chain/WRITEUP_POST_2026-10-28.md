@@ -1,3 +1,5 @@
+> **Note (2026-12-17 16:20 UTC):** this is the 2026-10-28 forum-post draft, kept as written. It is superseded in part: the statement that training "switches most of the layer off" is qualified by `LQ1_STAGE_A_RESULTS.md` / `LQ1_STAGE_B_RESULTS.md` (random inits are already ~47% off at layer 15), and the live-quarter paragraph there was not preregistered at the time (it now is: `prereg/LQ1_PREREG_LIVE_QUARTER.md`). The placeholder `[LINK: estimator release]` was never filled.
+
 # [Phase 2 write-up] What a trained 1024 × 16 net looks like next to a random one, through the cumulant chain (submission #331937)
 
 *Written: 2026-10-28 20:35 UTC (fourth cut: two figures, structure only). Paste as-is. One placeholder remains: `[LINK: estimator release]`. Figures `figA_relay.png` and `figB_errormap.png` are in `phase2/figures/writeup_2026-10-28/` and in `arc_chain/figures/` of the public MZC repo.*

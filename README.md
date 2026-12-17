@@ -4,13 +4,16 @@
 
 *Started 2026-08-10.*
 
-**Current disposition (James, 2026-12-16): ACTIVE again.** Unparked after the ARC Challenge repos were
-mothballed; the complete ARC chain work now lives in `arc_chain/`. The 2026-11-16 parking is superseded. Resumption order:
-(1) the F5 correspondence-scramble control (`census/procrustes_scramble.py`), (2) reconcile this README / `paper/DRAFT.md`
-with the later experiments in `FINDINGS.md`, (3) further lines from the ARC write-up (weights-only extraction, live-quarter
-structure). ARC Phase 2 is complete and no competition submission was made; MZC does not reopen it.
-
-*Updated: 2026-12-16 UTC.* Hopper task t4b9971d4 (in progress).
+> ## ⚠ Active research in progress. This is not a finished or paper-ready artifact.
+>
+> *Updated: 2026-12-17 16:20 UTC.* MZC is an exploratory research line, worked on day to day. What that means for you as a reader:
+>
+> - **It changes.** `main` moves continuously. Preregistrations, scripts and result notes are committed as they are written, including failed predictions. Nothing here has been peer-reviewed or submitted anywhere.
+> - **Earlier statements get superseded.** The September digest (`FINDINGS.md` F1-F7) and the paper draft (`paper/DRAFT.md`) predate the work in `arc_chain/` and `notes/`. Where newer results contradict older wording, the newer dated note wins; known cases are listed in `FINDINGS.md` ("Later results").
+> - **Narrow scope.** One architecture family (bias-free ReLU MLPs, mostly width 256 depth 32 and width 1024 depth 16), mostly Gaussian-mixture tasks, trained with Adam/AdamW. Nothing is claimed for other architectures, optimisers or transformers.
+> - **Where the current work is:** `arc_chain/` (the ARC Phase 2 chain work, preregistrations `arc_chain/prereg/`, results `arc_chain/*_RESULTS.md`) and `notes/2026-12-17_h200-test-plan.md` (the plan of record). A paper may come from the whole body of work later; no paper, submission or release is scheduled.
+> - **Citing.** The Zenodo DOI is a **v0.12 snapshot of the August 2026 draft** (it does not contain `arc_chain/` or `mzc_toolkit/`). To refer to later material, cite the repository and a commit hash.
+> - ARC Phase 2 is finished and no challenge submission came from this repo; MZC does not reopen it.
 
 Where does training leave a signature in a deep MLP, relative to the statistical
 skeleton the same architecture has before any training at all?
@@ -19,7 +22,7 @@ skeleton the same architecture has before any training at all?
 
 Two sibling Rosetta programs motivate this one but are otherwise independent of it:
 
-- **[ARC White-Box Estimation Challenge](../arc-whitebox-canary/)** — a moment-propagation
+- **ARC White-Box Estimation Challenge** (the ARC board; our chain-side work is in `arc_chain/`) — a moment-propagation
   estimator for **random**-weight (He-Gaussian, bias-free ReLU) depth-32/width-256 MLPs.
   The challenge nets are never trained on anything; the estimator only has to predict
   their output statistics. The write-up's own §8 ("toward non-random networks") flags
@@ -28,7 +31,7 @@ Two sibling Rosetta programs motivate this one but are otherwise independent of 
   asks what changes once the weights are no longer random. It names "a population of
   trained networks with shared statistics" as the main obstruction to answering that,
   and calls it out as future work.
-- **[Activation Manifold Cartography](../Activation_Manifold_Cartography/)** — label-free
+- **Activation Manifold Cartography** (a sibling project; its census tooling is vendored into `census/`) — label-free
   structure-hunting in *activations* of existing trained models (eigenspectrum census,
   Marchenko-Pastur noise floor, feature tracking). AMC's tooling has never been pointed
   at weights directly, or at a population where the *only* difference between members is
@@ -40,9 +43,9 @@ from the random-init baseline ARC already knows how to compute analytically.
 
 The proposed follow-up uses ARC's archived analytic machinery to study trained networks. It does
 not reopen ARC Phase 2 or imply a new challenge entry. The longer-term question is whether
-pre-inference structure predicts where concepts form; MZC remains parked.
+pre-inference structure predicts where concepts form; MZC is being explored actively (see the banner above).
 
-## Historical Plan — Parked
+## Original plan (August 2026; partly superseded)
 
 1. **`train/`** — train many depth-32/width-256, He-Gaussian-init, bias-free-ReLU MLPs
    (ARC's exact Phase-1 architecture) as classifiers. No skip connections, no
@@ -81,9 +84,8 @@ pending adaptations.
 
 ## Status
 
-**PARKED (James, 2026-11-16).** No active research or submission campaign. If resumed, reconcile
-the draft with the later experiments in `FINDINGS.md` and the task notes before choosing new work.
-The September corpus/draft snapshot below is historical; it does not summarize all later results.
+**Active exploration (see the banner at the top).** The corpus and September draft snapshot below are historical: they describe what was true in
+September and do not summarise the later `arc_chain/` results (live-quarter structure, HTSR/SETOL alpha, the Procrustes scramble control). Read `FINDINGS.md` "Later results" first for what has changed.
 
 Corpus: **1,569 trained nets, 69 families** (Phase-1 architecture: width
 256, depth 32) — widths 64–512, depths 8–64, GMM C ∈ {2..72} with separation

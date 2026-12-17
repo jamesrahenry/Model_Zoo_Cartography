@@ -1,3 +1,5 @@
+> **Status (2026-12-17 16:20 UTC):** working draft from August-September 2026; never submitted and not current. Later results in `arc_chain/` and `notes/` supersede parts of it; see `FINDINGS.md` "Later results".
+
 # Task rank is imprinted in the input layer: a controlled cartography of training signatures in deep MLPs
 
 *Draft v0.14 — 2026-09-07 20:54 UTC (v0.13: 2026-09-07 15:05 UTC; v0.12:

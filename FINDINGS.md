@@ -17,6 +17,14 @@
 > validation set, which also gates polish acceptance — the untouched read is
 > the C=50 transfer.
 
+> **Status of this digest (2026-12-17 16:20 UTC).** MZC is active exploratory research, not a finished body of work. F1-F7 below are the September digest;
+> they are not re-derived after the later work. **Later results (not folded into F1-F7; each has a preregistration and a results note):**
+> - Live quarter (`arc_chain/LQ1_STAGE_A_RESULTS.md`, `LQ1_STAGE_B_RESULTS.md`): in 1024 x 16 nets a random init is *already* ~47% "off" at layer 15 (depth effect) and training takes that to ~71-80%; the live set is a property of the weights (same under noise and task input) and is not carried neuron-to-neuron between layers. This qualifies any wording that training "switches most of a layer off".
+> - HTSR/SETOL alpha (`arc_chain/AL1_RESULTS.md`, `AL2_RESULTS.md`): the spectral-tail exponent from weights alone tracks update size (-0.95) and the cross-layer relay score (-0.93); SETOL's ERG condition is scale-convention dependent here and was not reproduced.
+> - Procrustes scramble control (F5 addendum below; `notes/2026-12-16_f5-correspondence-scramble-result.md`): F5's "0.90 vs 0.38" is mostly class-level geometry plus a high floor.
+> - ARC chain work (`arc_chain/`, Phase 2 write-up draft `arc_chain/WRITEUP_POST_2026-10-28.md`, superseded in part by the first bullet).
+> Plan of record: `notes/2026-12-17_h200-test-plan.md`.
+
 *Covers program start (2026-08-10) through Phase B, the lr/budget arms, and
 the wild-model first contact (last swept 2026-08-17), plus two ARC Phase-2
 architecture-generality arms (2026-09-07 wd=0.3, `p2_w1024_d16_c*`; 2026-09-10
@@ -25,8 +33,7 @@ wd=0, `p2_w1024_d16_wd0_c*`; see F1/F6 below). Corpus: 1,569 trained nets /
 nets / 22 configs at Phase-2's actual architecture (width 1024, depth 16;
 two wd arms), on `james-ra-henry/MZC-Corpus` (HF, public as of 2026-08-18).
 Running record: Hopper task `t4b9971d`. All planned Phase-1 local phases
-complete; Phase-2's C₅₀ wall measurement is planned but not yet run (see
-`notes/2026-09-08_c50_w1024_wall_plan.md`).*
+complete. (Phase-2's C₅₀ wall measurement, planned here, was later run: see F6.)*
 
 MZC trains populations of MLPs at the ARC White-Box Challenge Phase-1
 architecture (depth 32, width 256, He-Gaussian `N(0, 2/fan_in)`, bias-free,
