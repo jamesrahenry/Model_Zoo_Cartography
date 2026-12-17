@@ -27,7 +27,7 @@
 
 ## The zoo (Hugging Face: `james-ra-henry/MZC-Corpus`, public; 2,455 corpus nets + 516 grid nets)
 
-Every net is a bias-free ReLU MLP (`x @ W`, He-Gaussian init, no norm or skip layers), trained as a classifier with Adam/AdamW; weights and full per-net provenance (task, hyperparameters, seed, outcome, accuracy) are on HF, never in git. Most nets also store their init.
+Every net is a bias-free ReLU MLP (`x @ W`, He-Gaussian init, no norm or skip layers), trained as a classifier with Adam/AdamW; weights and full per-net provenance (task, hyperparameters, seed, outcome, accuracy) are on HF, never in git. Many nets also store their init (the AD1/LQ2 extraction jobs will report exactly how many).
 The `outcome` label (`converged` / `partial` / `stalled`) is per net in its provenance; "conv." below is the share labelled `converged`. All tasks are Gaussian mixtures (GMM, whitened, separation 3.0 unless noted) except the real-data rows.
 
 **Corpus (`corpus/<family>/`)**
