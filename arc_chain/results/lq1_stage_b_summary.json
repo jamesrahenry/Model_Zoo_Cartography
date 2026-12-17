@@ -1,0 +1,100 @@
+{
+ "n_nets": 72,
+ "LQ5_median_overlap_task_vs_noise_L15": 0.9765625,
+ "LQ5_min": 0.85546875,
+ "LQ6_LQ1_trained_frac_dead15>=0.5": 0.7638888888888888,
+ "LQ6_LQ1_init_dead15_range": [
+  0.4482421875,
+  0.4912109375
+ ],
+ "LQ6_LQ2_frac_share15>=0.9": 0.6805555555555556,
+ "LQ6_LQ2_median_share15": 0.9720859513326683,
+ "LQ6_LQ3_trained_median_J": 0.1454167365323955,
+ "LQ6_LQ3_init_median_J": 0.1454167365323955,
+ "dead15_trained_task_median": 0.72265625,
+ "dead15_trained_noise_median": 0.71142578125,
+ "dead15_init_task_median": 0.4677734375,
+ "dead15_init_noise_median": 0.4677734375,
+ "active_frac_L15_trained_mean": 0.21659531159740356,
+ "active_frac_L15_init_mean": 0.49182897061109543,
+ "verdicts": {
+  "LQ5": true,
+  "LQ6_LQ1_same_verdict_as_StageA(fail)": true,
+  "LQ6_LQ2_same_verdict_as_StageA(fail)": true,
+  "LQ6_LQ3_same_verdict_as_StageA(fail)": true
+ },
+ "cells": {
+  "3000/0.0": {
+   "lq5": 0.982,
+   "dead15_noise": 0.515,
+   "dead15_task": 0.52,
+   "share15": 0.884,
+   "J": 0.143,
+   "n": 8
+  },
+  "3000/0.72": {
+   "lq5": 0.977,
+   "dead15_noise": 0.465,
+   "dead15_task": 0.466,
+   "share15": 0.773,
+   "J": 0.145,
+   "n": 8
+  },
+  "3000/2.15": {
+   "lq5": 0.975,
+   "dead15_noise": 0.388,
+   "dead15_task": 0.388,
+   "share15": 0.73,
+   "J": 0.141,
+   "n": 8
+  },
+  "20000/0.0": {
+   "lq5": 0.979,
+   "dead15_noise": 0.751,
+   "dead15_task": 0.771,
+   "share15": 0.962,
+   "J": 0.145,
+   "n": 8
+  },
+  "20000/0.1": {
+   "lq5": 0.981,
+   "dead15_noise": 0.712,
+   "dead15_task": 0.723,
+   "share15": 0.965,
+   "J": 0.143,
+   "n": 8
+  },
+  "20000/0.3": {
+   "lq5": 0.99,
+   "dead15_noise": 0.687,
+   "dead15_task": 0.691,
+   "share15": 0.987,
+   "J": 0.14,
+   "n": 8
+  },
+  "60000/0.0": {
+   "lq5": 0.916,
+   "dead15_noise": 0.866,
+   "dead15_task": 0.875,
+   "share15": 0.991,
+   "J": 0.217,
+   "n": 8
+  },
+  "60000/0.033": {
+   "lq5": 0.919,
+   "dead15_noise": 0.831,
+   "dead15_task": 0.838,
+   "share15": 0.999,
+   "J": 0.302,
+   "n": 8
+  },
+  "60000/0.099": {
+   "lq5": 0.951,
+   "dead15_noise": 0.799,
+   "dead15_task": 0.801,
+   "share15": 1.0,
+   "J": 0.337,
+   "n": 8
+  }
+ }
+}
