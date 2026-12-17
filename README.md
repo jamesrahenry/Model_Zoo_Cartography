@@ -25,7 +25,7 @@
 ## Data (Hugging Face: `james-ra-henry/MZC-Corpus`, public)
 
 - **Phase-1 shape (width 256, depth 32):** 1,569 trained nets in 69 families (widths 64-512, depths 8-64, GMM C = 2..72, whitened MNIST / Fashion-MNIST, several budgets and learning rates).
-- **ARC Phase-2 shape (width 1024, depth 16):** 336 nets in 32 `p2_w1024_d16_*` corpus families (GMM class sweeps, two weight-decay arms, C-wall families; 8-16 seeds per config), plus nets from four preregistered grids under `grid/` (steps x weight decay, seeds; per-net analysis records and, for most, weights). GMM tasks only at this shape.
+- **ARC Phase-2 shape (width 1024, depth 16):** 336 nets in 32 `p2_w1024_d16_*` corpus families (GMM class sweeps, two weight-decay arms, C-wall families; 8-16 seeds per config), plus nets from four preregistered grids under `grid/` (steps x weight decay, seeds; per-net analysis records for all, weights for a subset: all 72 nets of grid 4, seed-0 or fewer elsewhere). GMM tasks only at this shape.
 - Heavy data lives on HF; this repo holds code, notes and small result JSONs. `train/corpus_io.py` re-downloads pruned nets; `analysis/` restores the per-net analysis files:
   `hf download james-ra-henry/MZC-Corpus --repo-type dataset --include "analysis/*" --local-dir . && rsync -a analysis/ ./ && rm -rf analysis/`
 
