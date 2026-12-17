@@ -23,3 +23,7 @@ The frozen ARC chain exists only for 1024 x 16, so the chain-error share (LQ2 of
 
 ## Commitments
 Failed predictions first; thresholds frozen; deviations dated. Exploration phase; results in `arc_chain/LQ2_RESULTS.md`.
+
+## Amendment 1 (2026-12-17 UTC, before any LQ2 data exist)
+1. The pod can only reach GitHub and HF, so the whitened-MNIST / Fashion-MNIST task input cannot be built there. Families with task family `mnist_whitened` / `fashion_whitened` get **noise input only**; LQ2-3 (task-vs-noise overlap) is evaluated on GMM families only. Everything else applies to all families.
+2. Alpha and rho' are not recomputed by the forward-statistics job; they come from the AD1 spectrum-extraction job (same nets, same definitions) and are joined by net id in analysis. The job stores per-neuron mean and active fraction in float16 (not the second moment) to keep outputs a few hundred MB.

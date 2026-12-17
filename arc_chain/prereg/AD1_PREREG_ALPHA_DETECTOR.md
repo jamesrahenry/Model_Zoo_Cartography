@@ -27,3 +27,6 @@ AD1-AD2 pass: alpha is a usable weights-only trained-vs-random test across the c
 
 ## Commitments
 Failed predictions first; thresholds and t frozen here; no refit on held-out data; deviations dated. Exploration phase; results in `arc_chain/AD1_RESULTS.md`.
+
+## Amendment 1 (2026-12-17 UTC, before any held-out spectrum exists)
+`mzc_toolkit.triage` uses k = 16, whose chance level k/n is 0.25 at width 64 and 0.0625 at width 256, so its "10x chance" rule is undefined below width 160. For AD4 the chain score is therefore computed in the extraction job with **k = max(2, n/64)** (k = 16 at the validated width 1024, constant chance 1/64 for widths >= 128; width 64 uses k = 2, chance 1/32, reported but not gated), and the chain detector is "chain score >= 10 x k/n". AD4 is evaluated at widths >= 128. Nothing else changes. Local smoke test of the extraction script (2 nets of `b1_w64_c10`) ran before this amendment; it computed only the old k = 16 score and no statistic was inspected beyond shapes.
