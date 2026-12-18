@@ -25,3 +25,6 @@ SC1-SC3 pass: the rotations compose, so the trained twins' activations are one c
 
 ## Commitments
 Failed predictions first; thresholds frozen; deviations dated. 8 nets, 56 triples, pair-and-chain spread reported. Exploration phase; results in `notes/` and `census/sn3_composition.json`. Executes on the H200 (both shapes in one job).
+
+## Smoke-test disclosure (2026-12-18 17:00 UTC, before the real run)
+The script was smoke-tested locally at 256 x 32 only, with 4 nets, 1024 inputs, 1 draw, layers 0-11 (headline over layers 8-11). It ran end to end. I saw its output (trained direct 0.926 / composed 0.925 / single 0.045; S_indep composed 0.42; S_shared composed 0.999; init composed 0.12) and all five checks passed on it. These are not used as results; they mean SC1, SC2 and SC5 are unlikely to fail at 256, and the open questions are the 1024 shape and the S_indep margin in SC3. Thresholds unchanged.
