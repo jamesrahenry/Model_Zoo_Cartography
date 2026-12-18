@@ -1,0 +1,17 @@
+# Job spec for SN2 (prereg/SN2_PREREG_F5_SPECTRUM_NULL_1024.md). Copy to Rosetta_Compute/jobs/<id>.yaml on main with a fresh UTC id.
+id: ID_PLACEHOLDER
+description: "MZC SN2: F5 Procrustes overlap vs spectrum-matched null at 1024 x 16 (8 twins of p2_w1024_d16_c10, cross-task vs c40)"
+gpu: true
+gpu_mem_gb: 60
+timeout_min: 180
+max_retries: 1
+priority: 50
+env:
+  MZC_REF: "829d8d69cd8c9e2863ee2788447d4c4019cd451d"
+cmd: |
+  set -euo pipefail
+  W="${TMPDIR:-/tmp}/code_$JOB_ID"; mkdir -p "$W" "$JOB_OUT/sn2"
+  bash jobs/lib/fetch_code.sh https://github.com/jamesrahenry/Model_Zoo_Cartography.git "$MZC_REF" "$W/mzc"
+  cd "$W/mzc"
+  python -u census/sn2_spectrum_null_gpu.py --out "$JOB_OUT/sn2" 2>&1 | python -u "$OLDPWD/jobs/lib/ts.py"
+outputs: [sn2]
