@@ -24,3 +24,6 @@ All pass: F5's reading from SN1 is not an artefact of the 256-wide shape. SN2-2 
 
 ## Commitments
 Failed predictions first; thresholds frozen; deviations dated. 8 nets, 28 pairs per condition; pair spread reported, no further intervals. Exploration phase; results in `notes/` and `census/procrustes_spectrum_null_1024.json`.
+
+## Smoke-test disclosure (2026-12-18 00:59 UTC, before the real run)
+The script was smoke-tested locally on 3 nets, 2048 samples, 1 draw, layers 0-5 (headline taken over layers 4-5 only), through the same code path. It ran end to end; the numbers (trained true 0.97, S_indep 0.68, full scramble 0.68, init true 0.045 = S_indep, transport at chance, cross-task true 0.273 = S_indep) are from a different configuration and are **not** used as results. I saw them, so SN2-6 (S_indep < 0.5) may well fail; it stays in the prereg as written. Nothing else changes.
