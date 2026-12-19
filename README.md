@@ -63,7 +63,7 @@ Heavy data lives on HF; this repo holds code, notes and small result JSONs. `tra
 - **[Training leaves a cross-layer relay](docs/findings/03-relay-and-bulk-shrinkage.md)** and shrinks the random bulk by AdamW's closed-form factor (ARC chain work, `arc_chain/`).
 - **["Live quarter"](docs/findings/04-live-quarter.md)** (`arc_chain/LQ1_*_RESULTS.md`): deep random nets are already ~47% "off" at the last layer; training takes it to ~71-80%; the live set is a property of the weights and is not carried neuron-to-neuron between layers.
 - **[HTSR/SETOL alpha](docs/findings/05-htsr-setol-alpha.md)** (`arc_chain/AL1_RESULTS.md`, `AL2_RESULTS.md`): the weight-spectrum tail exponent tracks update size and the relay score; SETOL's ERG condition depends on the scale convention and was not reproduced.
-- **[Procrustes overlap between same-task twins is mostly floor plus class-level geometry](docs/findings/06-procrustes-overlap.md)** (`notes/2026-12-16_*`, `notes/2026-12-17_f5-*`): a spectrum-matched null reads 0.61 against 0.90 for twins; no single rotation serves all twins (whether rotations compose across three nets is being tested, SN3).
+- **[Procrustes overlap between same-task twins is mostly floor plus class-level geometry](docs/findings/06-procrustes-overlap.md)** (`notes/2026-12-16_*`, `notes/2026-12-17_f5-*`): a spectrum-matched null reads 0.61 against 0.90 for twins; no single rotation serves all twins, but rotations chain through a third net without loss (SN3).
 
 Plan of record: `notes/2026-12-17_h200-test-plan.md`.
 
