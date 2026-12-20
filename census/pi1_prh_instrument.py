@@ -4,7 +4,7 @@ usage: python census/pi1_prh_instrument.py --selftest | --out DIR [--n-perm 1000
 import argparse, itertools, json, os, subprocess, sys, tempfile, time
 import numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--out", default=""); ap.add_argument("--n-perm", type=int, default=1000); ap.add_argument("--n", type=int, default=1500)
-ap.add_argument("--n-small", type=int, default=150); ap.add_argument("--rc", default=os.path.expanduser("~/Source/Rosetta_Compute")); ap.add_argument("--repo", default="james-ra-henry/MZC-Corpus"); ap.add_argument("--shapes", default="s256,s1024"); a = ap.parse_args()
+ap.add_argument("--n-small", type=int, default=150); ap.add_argument("--rc", default=os.path.expanduser("~/Source/Rosetta_Compute")); ap.add_argument("--repo", default="james-ra-henry/MZC-Corpus"); ap.add_argument("--shapes", default="s256,s1024"); ap.add_argument("--only-chain", action="store_true"); a = ap.parse_args()
 sys.path.insert(0, a.rc); from rosetta_compute import geometry as ge
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "train")); K = 10; MIDLO, MIDHI = 0.25, 0.75
 def class_centre(A, y):
@@ -83,9 +83,19 @@ for sh in a.shapes.split(","):
     cfg = SH[sh]; tw, prov = load(cfg["run"], 8, "trained"); iw, _ = load(cfg["run"], 8, "init"); xw = load(cfg["cross"], 8, "trained")[0] if cfg["cross"] else None; W0 = tw[0][0].shape[0]
     task = make_gmm_task(dim=W0, n_classes=prov["n_classes"], separation=prov["separation"], seed=prov["task_seed"])
     for tag, N, seedx in (("full", a.n, 7), ("small", a.n_small, 8)):
-        if tag == "small" and sh != "s1024": continue
+        if tag == "small" and (sh != "s1024" or a.only_chain): continue
         x, y = task.sample(N, np.random.default_rng(seedx)); x = x.astype(np.float64); y = np.asarray(y); sr = np.random.default_rng(41)
         ta = [fwd(w, x) for w in tw]; ia = [fwd(w, x) for w in iw]
+        if a.only_chain:
+            zc = [sr.standard_normal(ta[0][0].shape)]; Zc = lambda nz: [nz] * len(ta[0])
+            sh0 = zc[0]; nets = {"Cind": [Net(nbr_layers(surrogate(v, Zc(sr.standard_normal(ta[0][0].shape)), sr), y)) for v in ta], "Csh": [Net(nbr_layers(surrogate(v, Zc(sh0), sr), y)) for v in ta]}
+            pairs = {"S_chain_indep": [(nets["Cind"][i], nets["Cind"][j]) for i, j in itertools.combinations(range(8), 2)], "S_chain_shared": [(nets["Csh"][i], nets["Csh"][j]) for i, j in itertools.combinations(range(8), 2)]}
+            R = {}
+            for cond, pl in pairs.items():
+                rs = [pair_eval(A, B, y, a.n_perm, 100 + k) for k, (A, B) in enumerate(pl)]; adj = holm([r["p"] for r in rs])
+                R[cond] = dict(median_E=float(np.median([r["E"] for r in rs])), median_mid_mean=float(np.median([r["mid_mean"] for r in rs])), median_first=float(np.median([r["first"] for r in rs])), median_null_mid=float(np.median([r["null_mid_mean"] for r in rs])), frac_sig_holm=float(np.mean(adj < 0.05)))
+                print(sh, cond, {k: round(v, 4) for k, v in R[cond].items()}, flush=True)
+            res[f"{sh}_chain"] = R; continue
         nets = {"T": [Net(nbr_layers(v, y)) for v in ta], "I": [Net(nbr_layers(v, y)) for v in ia]}
         if xw: nets["X"] = [Net(nbr_layers(fwd(w, x), y)) for w in xw]
         Zsh = [sr.standard_normal(ta[0][l].shape) for l in range(len(ta[0]))]
@@ -109,5 +119,8 @@ def verd(sh):
     if "XT" in f: out["PI6"] = g("XT", "median_E") < 0.5 * g("TT", "median_E")
     if f"{sh}_small" in res: s = res[f"{sh}_small"]["conditions"]; out["PI5"] = s["S_indep"]["frac_sig_holm"] <= 0.1 and s["TT"]["frac_sig_holm"] >= 0.7
     return out
+if a.only_chain:
+    if a.out: json.dump(res, open(f"{a.out}/pi1_chain.json", "w"), indent=1)
+    sys.exit(0)
 res["verdicts"] = {sh: verd(sh) for sh in a.shapes.split(",")}; print(json.dumps(res["verdicts"], indent=1))
 if a.out: json.dump(res, open(f"{a.out}/pi1.json", "w"), indent=1)
