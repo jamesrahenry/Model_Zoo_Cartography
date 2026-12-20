@@ -1,0 +1,36 @@
+{
+ "commit_rosetta_compute": "5a9dfeeb1273c57efa9091873e7ff6a2d4fad4f3",
+ "n_perm": 1000,
+ "s256_chain": {
+  "S_chain_indep": {
+   "median_E": 0.00014609354548156261,
+   "median_mid_mean": 0.006791276158764958,
+   "median_first": 0.006533333566039801,
+   "median_null_mid": 0.006668238406535238,
+   "frac_sig_holm": 0.0
+  },
+  "S_chain_shared": {
+   "median_E": -0.0740562379360199,
+   "median_mid_mean": 0.8984833359718323,
+   "median_first": 0.9725333154201508,
+   "median_null_mid": 0.0067174506527371705,
+   "frac_sig_holm": 0.0
+  }
+ },
+ "s1024_chain": {
+  "S_chain_indep": {
+   "median_E": 0.0004807291552424431,
+   "median_mid_mean": 0.007001562509685755,
+   "median_first": 0.006500000134110451,
+   "median_null_mid": 0.006670786461327224,
+   "frac_sig_holm": 0.0
+  },
+  "S_chain_shared": {
+   "median_E": -0.030828654766082764,
+   "median_mid_mean": 0.9399479329586029,
+   "median_first": 0.9744000136852264,
+   "median_null_mid": 0.006717744783964008,
+   "frac_sig_holm": 0.0
+  }
+ }
+}
