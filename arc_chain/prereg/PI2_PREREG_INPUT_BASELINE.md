@@ -25,3 +25,11 @@ PI2-1 and PI2-3 pass: block 0 of a trained net has already left input geometry a
 
 ## Commitments
 Failed predictions first; thresholds frozen; deviations dated. Local CPU, 8 twins per shape, one baseline draw. Exploration phase; results in `notes/` and `census/pi2_input_baseline.json`. Not included: the nuisance-input-dimension test (it needs new training) and per-net agreement vs participation ratio.
+
+## Amendment 1 (2026-12-20 14:49 UTC, after the main PI2 run, committed unchanged as `census/pi2_input_baseline.json`)
+Main-run verdicts: PI2-1 pass, PI2-2 pass, **PI2-3 fail** (trained layer-0 overlap with CM9 minus R9 = 0.054 at 256 and 0.013 at 1024, needed 0.1), **PI2-4 fail** (twins' layer-0 agreement 0.42 vs 1.5 x 0.020). Checking afterwards: CM9 was built from *sample* class means (150 per class). The noise in a sample mean has norm about sqrt(d/150) = 1.3 (256) and 2.6 (1024) against a true mean norm of 2.06, so the sample span overlaps the true class-mean span by only **0.75 at 256 and 0.42 at 1024** (squared-projection overlap / 9). The CM9 baseline was a poor estimate of the class-mean span, and PI2-3 and PI2-4 failed against it; they stay recorded as failed, with this confound.
+**Post hoc control, run once, predictions written now:** baselines built from the task's true post-whitening class means (`task.means`, centred, top 9 right singular directions = **CM9T**), and from each net's own input weights (top 9 left singular directions of W0, the input-space subspace of x @ W0 = **W9**), both applied as in the main run (class-centred x projected, k = 10, cosine kNN), trained nets only, layers 0-2, 8 twins per shape.
+**A1.** Trained layer-0 overlap with CM9T exceeds the R9 control by >= 0.1 at both shapes.
+**A2.** Trained layer-0 overlap with its own W9 neighbours is >= 0.5 at both shapes (the top-9 input directions carry the layer-0 neighbour structure).
+**A3.** Neighbour overlap between two twins' W9 baselines (28 pairs, median) is >= 0.5 x the twins' layer-0 agreement from PI1 (twins' W9 subspaces are shared).
+**A4.** Subspace overlap ||U9^T C9||^2 / 9 between each net's W0 top-9 subspace and the true class-mean span is >= 0.8 at both shapes (the input-layer rank finding, `docs/findings/01`).
