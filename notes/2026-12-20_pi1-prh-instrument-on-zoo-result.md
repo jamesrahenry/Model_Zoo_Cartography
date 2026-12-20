@@ -40,3 +40,5 @@ PI1, PI2, PI3 at 256 x 32; PI3 at 1024; the independent-latents chain surrogate 
 
 ## Caveats
 8 nets per shape, one task family (10-class GMM, within-class input is isotropic Gaussian), one surrogate draw, N = 1500. I saw the main-run results before writing amendment 1; the amendment's prediction is a post hoc control and is labelled so. 256 x 32 headline layers are the mid band of 32 layers, 1024 x 16 of 16. No degenerate-layer masking was applied (ties are jitter-broken as in the instrument).
+
+*Update 2026-12-20: the speculation here about block 0 (first layer already carries shared learned structure) is tested in \`notes/2026-12-20_pi2-block0-agreement-result.md\`: twins share W0's top-9 directions, which are the class-mean span, and the mid-depth plateau equals what that shared subspace allows.*
