@@ -208,6 +208,8 @@ data: `null_baseline/refit_trained_results.json`.*
 
 ## F5. Sharing is coordinate-bound; the depth code is one code up to rotation
 
+> **Correction, 2026-12-30:** the 0.90 recovered overlap is a k = 9 cutoff artifact (0.998-1.000 at k = 10), and the overlap saturates under weak sharing. Held-out transport correlation (0.92 trained, 0.03 init, 256 x 32) is the better number. See `notes/2026-12-30_f5p1-floor-mechanism-and-metric-audit.md`.
+
 Same-task twins overlap strongly in *input* coordinates (top-(C−1) subspaces
 of ΔW₀: 0.86–0.93 across seeds, task-subspace alignment higher still; init
 controls at isotropic chance) — but sit **at or very near k/d chance in raw

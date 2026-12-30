@@ -2,7 +2,14 @@
 
 *Written: 2026-12-28 16:35 UTC. A work plan, not a preregistration; thresholds are frozen per work package before its data exist. James asked on 2026-12-28 to make F5 paper-ready and to extend it to more task families; this un-parks MZC for this line only.*
 
-## The claim we would be making
+## Update 2026-12-30: W1, W2 and W0's reading are done
+Results: `notes/2026-12-30_f5p1-floor-mechanism-and-metric-audit.md`; related work: `notes/2026-12-30_f5-related-work.md`. Changes to what follows, pending James:
+- **Thesis:** the fitted-rotation subspace overlap has a spectrum floor, saturates under weak sharing and is cutoff-sensitive; held-out metrics (CCA, transport correlation) avoid the first two; the family study reports what twins share measured that way. The F5 overlap becomes the subject, not the measure.
+- **The 0.90 is a k = 9 cutoff artifact** (0.998-1.000 at k = 10, both widths).
+- **W4 primary measures:** held-out CCA and transport correlation, with the overlap and mutual kNN beside them.
+- **GPU:** the 256 analysis runs on the laptop (8 nets, 7 layers, all metrics took 7 min). H200 stage one is training only, about 4 h.
+
+## The claim we would be making (as first written)
 Working thesis: **the overlap between two networks' top subspaces after a fitted rotation has a large floor set by the activation spectra; only the excess over that floor is evidence, and we measure what that excess consists of across task families.**
 
 Supporting claims, each still to be established beyond one GMM task:
