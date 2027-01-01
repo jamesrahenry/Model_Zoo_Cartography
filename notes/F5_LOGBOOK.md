@@ -21,3 +21,9 @@
 - Built three new families in `train/extra_tasks.py`: hierarchical GMM (sub-cluster ids give ground truth for within-class structure), random teacher (reads an 8-dim subspace; class shares run 5%-14%), CIFAR-10 (projected and whitened like MNIST).
 - Wrote preregistration F5P2 (`arc_chain/prereg/`) for the 216-net study, before any of those nets exist.
 - Noted: `MZC-Corpus` on Hugging Face is public. Stage 1 outputs go to the private `Rosetta-Runs-2`.
+
+### Laptop pilot and stage 1 start
+- Pilot (task seed 0, 12 nets, 3000 steps): final mean validation accuracy `hier` 0.884, `teacher` 0.788 (still rising), `cifar` 0.298. Peak GPU memory 1 GiB; about 10 s per net.
+- CIFAR nets memorise: training loss keeps falling (1.46 to 0.46) while validation stays at 0.30. They clear the preregistered inclusion floor (0.20). Worth discussing how much weight they should carry.
+- Stage 1 moved from the pod to the laptop (about 4 h here). Started with `train/f5_stage1.py` (436ca53); outputs and log in `~/rosetta_data/mzc_f5/stage1/` (local only, about 3.2 GB, not uploaded anywhere yet).
+- Not yet written: the F5P2 analysis script. It must be committed before it first runs on these nets.
