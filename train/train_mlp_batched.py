@@ -103,6 +103,9 @@ def main() -> None:
     if args.task == "gmm":
         task = make_gmm_task(dim=args.width, n_classes=args.classes,
                              separation=args.separation, seed=args.task_seed)
+    elif args.task in ("hier", "teacher", "cifar"):
+        from extra_tasks import make_extra_task
+        task = make_extra_task(args.task, args.width, args.task_seed)
     else:
         from mnist_task import make_mnist_task
         task = make_mnist_task(dim=args.width, seed=args.task_seed,
@@ -146,6 +149,8 @@ def main() -> None:
                               generator=gen_dev)
             z = torch.randn(B, n, args.width, device=device, generator=gen_dev)
             return means_t[y] + z @ whiten_t, y
+    elif args.task in ("hier", "teacher", "cifar"):
+        sample_gpu = task.torch_sampler(B, device, gen_dev)
     else:  # mnist: index-select from the device-resident whitened train split
         xtr_t = torch.from_numpy(task.x_train).to(device)
         ytr_t = torch.from_numpy(task.y_train).to(device)
@@ -188,6 +193,8 @@ def main() -> None:
                 raise RuntimeError("diverged")
 
     wall = time.time() - t0
+    if device == "cuda":
+        print(f"peak GPU memory reserved: {torch.cuda.max_memory_reserved() / 2**30:.2f} GiB", flush=True)
     chance = 1.0 / task.n_classes
     for b, seed in enumerate(seeds):
         name = f"net_{seed:04d}"
@@ -240,7 +247,7 @@ def main() -> None:
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     p.add_argument("--run-id", required=True)
-    p.add_argument("--task", default="gmm", choices=["gmm", "mnist", "fashion"])
+    p.add_argument("--task", default="gmm", choices=["gmm", "mnist", "fashion", "hier", "teacher", "cifar"])
     p.add_argument("--weight-decay", type=float, default=0.0)
     p.add_argument("--width", type=int, default=256)
     p.add_argument("--depth", type=int, default=32)

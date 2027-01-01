@@ -60,6 +60,11 @@ def get_task(t: dict, width: int):
             _TASK_CACHE[key] = make_gmm_task(
                 dim=width, n_classes=t["n_classes"],
                 separation=t["separation"], seed=t["task_seed"])
+    elif t["family"] == "cifar_whitened":
+        from extra_tasks import make_extra_task
+        key = ("cifar", width, t["projection_seed"])
+        if key not in _TASK_CACHE:
+            _TASK_CACHE[key] = make_extra_task("cifar", width, t["projection_seed"])
     elif t["family"].endswith("_whitened"):
         from mnist_task import make_mnist_task
         ds = t["family"].removesuffix("_whitened")
@@ -67,6 +72,11 @@ def get_task(t: dict, width: int):
         if key not in _TASK_CACHE:
             _TASK_CACHE[key] = make_mnist_task(dim=width, seed=t["projection_seed"],
                                                dataset=ds)
+    elif t["family"] in ("hier", "teacher"):
+        from extra_tasks import make_extra_task
+        key = (t["family"], width, t["task_seed"])
+        if key not in _TASK_CACHE:
+            _TASK_CACHE[key] = make_extra_task(t["family"], width, t["task_seed"])
     else:
         raise ValueError(f"unknown task family {t['family']}")
     return _TASK_CACHE[key]
