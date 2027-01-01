@@ -27,3 +27,8 @@
 - CIFAR nets memorise: training loss keeps falling (1.46 to 0.46) while validation stays at 0.30. They clear the preregistered inclusion floor (0.20). Worth discussing how much weight they should carry.
 - Stage 1 moved from the pod to the laptop (about 4 h here). Started with `train/f5_stage1.py` (436ca53); outputs and log in `~/rosetta_data/mzc_f5/stage1/` (local only, about 3.2 GB, not uploaded anywhere yet).
 - Not yet written: the F5P2 analysis script. It must be committed before it first runs on these nets.
+
+### Analysis script committed (700859d)
+- `census/f5p2_analysis.py`, tested only on throwaway 101-step nets from the driver dry run; no study net has been analysed.
+- Choices fixed now, beyond the preregistration: image tasks draw shared inputs from the test split (CIFAR nets memorise the training split); composition uses 24 random triples per instance; cross-instance pairs match net i with net i of the next instance, on the first one's input; if that neighbour is dropped, Q3 skips the instance and reports it.
+- Cost: about 20 min per instance on the laptop CPU; 18 instances run in parallel after training.
