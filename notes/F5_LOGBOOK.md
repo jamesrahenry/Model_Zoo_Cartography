@@ -106,7 +106,7 @@ Data `census/f5l1/`, `census/f5p3/`. All predictions in both passed (L1-L5, S1-S
 - Independent factors for the two nets: untrained 0.012. Trained falls too (gmm 0.93 to 0.74), as expected when each net gets its own noise.
 - At c = 0.4 untrained pairs (0.63) exceed trained CIFAR pairs (0.36).
 - Which measures see it (untrained, c = 0.4): transport 0.63, CKA 0.66, CCA 0.10, mutual kNN 0.017 (chance 0.007). CCA looks robust only because it averages 9 components and length is one (about 1/9). Mutual kNN is the least affected.
-- Post hoc: one number fits the untrained curve. value = c^2 r / (c^2 r + 1 + c^2), r fitted at c = 0.4, reproduces the other points to within about 0.01. My reading, not tested: untrained deep ReLU nets send nearly every input in one direction, so length is almost all that varies between samples; trained activations vary enough in direction that the same length factor barely matters.
+- Post hoc: one number fits the untrained curve. value = c^2 r / (c^2 r + 1 + c^2), r fitted at c = 0.4, reproduces the other points to within 0.016 (r = 12.6). My reading, not tested: untrained deep ReLU nets send nearly every input in one direction, so length is almost all that varies between samples; trained activations vary enough in direction that the same length factor barely matters.
 
 **F5P3.**
 | layer | 0 | 2 | 4 | 6 | 8 | 12 | 16 | 31 |
