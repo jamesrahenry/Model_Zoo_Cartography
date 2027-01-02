@@ -93,3 +93,31 @@ Claude's suggestions, not yet agreed:
 - Pilot (`scatter`, task seed 0, 4000 steps): mean validation accuracy 0.92, so separation stays 4.0.
 - Length test reuses the F5P2 nets; `scatter` nets go to `~/rosetta_data/mzc_f5/stage1b/`.
 - The grouped-to-scattered dial I mentioned is not built.
+
+### 2027-01-02: F5L1 (length dial) and F5P3 (scattered clusters) results
+Data `census/f5l1/`, `census/f5p3/`. All predictions in both passed (L1-L5, S1-S4); no failures to report.
+
+**F5L1.** Untrained transport correlation depends on the length spread and on nothing else we varied:
+| length spread c | 0 | 0.05 | 0.1 | 0.2 | 0.4 |
+|---|---|---|---|---|---|
+| untrained, all six families (range) | 0.012-0.019 | 0.030-0.040 | 0.109-0.128 | 0.330-0.356 | 0.623-0.649 |
+| trained, gmm | 0.926 | 0.926 | 0.926 | 0.927 | 0.929 |
+| trained, cifar | 0.355 | 0.355 | 0.360 | 0.360 | 0.364 |
+- Independent factors for the two nets: untrained 0.012. Trained falls too (gmm 0.93 to 0.74), as expected when each net gets its own noise.
+- At c = 0.4 untrained pairs (0.63) exceed trained CIFAR pairs (0.36).
+- Which measures see it (untrained, c = 0.4): transport 0.63, CKA 0.66, CCA 0.10, mutual kNN 0.017 (chance 0.007). CCA looks robust only because it averages 9 components and length is one (about 1/9). Mutual kNN is the least affected.
+- Post hoc: one number fits the untrained curve. value = c^2 r / (c^2 r + 1 + c^2), r fitted at c = 0.4, reproduces the other points to within about 0.01. My reading, not tested: untrained deep ReLU nets send nearly every input in one direction, so length is almost all that varies between samples; trained activations vary enough in direction that the same length factor barely matters.
+
+**F5P3.**
+| layer | 0 | 2 | 4 | 6 | 8 | 12 | 16 | 31 |
+|---|---|---|---|---|---|---|---|---|
+| cluster decoding, trained | 0.99 | 0.99 | 0.98 | 0.93 | 0.82 | 0.57 | 0.50 | 0.46 |
+| cluster decoding, untrained | 0.87 | 0.65 | 0.53 | 0.46 | 0.41 | 0.36 | 0.34 | 0.30 |
+| twin agreement, true pairs | 0.75 | 0.86 | 0.92 | 0.97 | 0.96 | 0.94 | 0.92 | 0.91 |
+| permuted within cluster | 0.29 | 0.63 | 0.74 | 0.78 | 0.76 | 0.71 | 0.69 | 0.68 |
+| permuted within class | 0.07 | 0.27 | 0.66 | 0.77 | 0.75 | 0.71 | 0.68 | 0.67 |
+(Chance decoding 0.25; values are instance 0, the other two match closely.)
+- Nets hold cluster identity through about layer 4 and shed most of it between layers 6 and 16. It levels off at about 0.46, above untrained: partly kept.
+- All 36 nets cross the halfway point at the same layer position (12). The layer grid is coarse there (8, 12, 16).
+- Twin agreement stops distinguishing cluster from class after about layer 6, although clusters are still decodable: what is left of them carries little variance.
+- At depth, true pairs (0.91) still beat any permutation (0.68). Something sample-specific beyond class and cluster is shared; not identified.
