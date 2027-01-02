@@ -74,3 +74,15 @@ Bias-free ReLU nets scale output with input length. Length varies by 20-28% (coe
 3. Redo `hier` so sub-clusters matter to the task, or drop it?
 4. Keep CIFAR, or replace the MLP-on-CIFAR setting?
 5. Is stage 2 (1024 x 16) still worth it, and for which question?
+
+### Discussion with James (recorded 2027-01-02)
+James's answers to the five questions above:
+1. **This is not a paper. It is a research stream.** The paper plan (`notes/2026-12-28_f5-paper-plan.md`) is kept as history; its gates and outline no longer steer the work.
+2. James suggests **varying the input lengths**, given what length turned out to do.
+3. Redo `hier`? To discuss.
+4. Keep CIFAR: yes.
+5. Stage 2 (1024 x 16): worth doing, but review before running.
+
+Claude's suggestions, not yet agreed:
+- **Length (2):** length spread makes untrained nets look alike (not unalike). Vary it as a controlled dial on the existing nets. Bias-free ReLU nets are exactly homogeneous, so rescaling an input rescales every activation and nothing has to be retrained; the classifier's argmax is also unchanged by length, so training with varied lengths would not teach these nets to ignore it.
+- **`hier` (3):** assign the 40 sub-clusters to the 10 classes with no class-mean structure, so the net must resolve sub-clusters to classify. Then ask at what depth sub-cluster identity is discarded and whether twins discard it together.

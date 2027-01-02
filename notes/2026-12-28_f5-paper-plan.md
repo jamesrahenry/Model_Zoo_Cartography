@@ -2,6 +2,8 @@
 
 *Written: 2026-12-28 16:35 UTC. A work plan, not a preregistration; thresholds are frozen per work package before its data exist. James asked on 2026-12-28 to make F5 paper-ready and to extend it to more task families; this un-parks MZC for this line only.*
 
+**Status 2027-01-02:** historical. James: this is a research stream, not a paper. Current state is in `notes/F5_LOGBOOK.md`.
+
 ## Update 2026-12-30: W1, W2 and W0's reading are done
 Results: `notes/2026-12-30_f5p1-floor-mechanism-and-metric-audit.md`; related work: `notes/2026-12-30_f5-related-work.md`. Changes to what follows, pending James:
 - **Thesis:** the fitted-rotation subspace overlap has a spectrum floor, saturates under weak sharing and is cutoff-sensitive; held-out metrics (CCA, transport correlation) avoid the first two; the family study reports what twins share measured that way. The F5 overlap becomes the subject, not the measure.
