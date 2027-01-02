@@ -72,7 +72,7 @@ def get_task(t: dict, width: int):
         if key not in _TASK_CACHE:
             _TASK_CACHE[key] = make_mnist_task(dim=width, seed=t["projection_seed"],
                                                dataset=ds)
-    elif t["family"] in ("hier", "teacher"):
+    elif t["family"] in ("hier", "teacher", "scatter"):
         from extra_tasks import make_extra_task
         key = (t["family"], width, t["task_seed"])
         if key not in _TASK_CACHE:

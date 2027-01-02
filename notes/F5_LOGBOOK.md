@@ -86,3 +86,10 @@ James's answers to the five questions above:
 Claude's suggestions, not yet agreed:
 - **Length (2):** length spread makes untrained nets look alike (not unalike). Vary it as a controlled dial on the existing nets. Bias-free ReLU nets are exactly homogeneous, so rescaling an input rescales every activation and nothing has to be retrained; the classifier's argmax is also unchanged by length, so training with varied lengths would not teach these nets to ignore it.
 - **`hier` (3):** assign the 40 sub-clusters to the 10 classes with no class-mean structure, so the net must resolve sub-clusters to classify. Then ask at what depth sub-cluster identity is discarded and whether twins discard it together.
+
+### 2027-01-02: length test and scattered-cluster mixture started
+- James: run the length test and build the scattered-cluster mixture.
+- Preregistered F5L1 (length as a dial) and F5P3 (`scatter`) in `arc_chain/prereg/`.
+- Pilot (`scatter`, task seed 0, 4000 steps): mean validation accuracy 0.92, so separation stays 4.0.
+- Length test reuses the F5P2 nets; `scatter` nets go to `~/rosetta_data/mzc_f5/stage1b/`.
+- The grouped-to-scattered dial I mentioned is not built.

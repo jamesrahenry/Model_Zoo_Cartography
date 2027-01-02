@@ -143,7 +143,42 @@ class CifarTask:
         return {"family": "cifar_whitened", "n_classes": C, "projection_seed": self.seed}
 
 
-FAMILIES = {"hier": HierTask, "teacher": TeacherTask, "cifar": CifarTask}
+class ScatterTask(HierTask):
+    """40 clusters with orthonormal means, four assigned to each class at random: the class says nothing about where a cluster is."""
+
+    def __init__(self, dim: int = 256, seed: int = 0, separation: float = 4.0):
+        self.dim, self.seed, self.separation = dim, seed, separation
+        rng = np.random.default_rng([seed, 4003])
+        K_ = C * self.n_sub
+        raw = separation * np.linalg.qr(rng.standard_normal((dim, K_)))[0].T
+        self.labels = rng.permutation(np.repeat(np.arange(C), self.n_sub))
+        raw = raw - raw.mean(axis=0)
+        w, v = np.linalg.eigh(np.eye(dim) + raw.T @ raw / K_)
+        self.whiten = (v * w ** -0.5) @ v.T
+        self.means = raw @ self.whiten
+
+    def sample_full(self, n, rng):
+        g = rng.integers(0, len(self.means), size=n)
+        x = self.means[g] + rng.standard_normal((n, self.dim)) @ self.whiten
+        return x.astype(np.float32), self.labels[g].astype(np.int64), g.astype(np.int64)
+
+    def torch_sampler(self, B, device, gen):
+        import torch
+        means = torch.from_numpy(self.means).float().to(device)
+        whiten = torch.from_numpy(self.whiten).float().to(device)
+        labels = torch.from_numpy(self.labels).long().to(device)
+
+        def sample(n):
+            g = torch.randint(len(means), (B, n), device=device, generator=gen)
+            z = torch.randn(B, n, self.dim, device=device, generator=gen)
+            return means[g] + z @ whiten, labels[g]
+        return sample
+
+    def describe(self):
+        return {"family": "scatter", "n_classes": C, "n_clusters": C * self.n_sub, "task_seed": self.seed, "separation": self.separation}
+
+
+FAMILIES = {"scatter": ScatterTask, "hier": HierTask, "teacher": TeacherTask, "cifar": CifarTask}
 
 
 def make_extra_task(family: str, dim: int, seed: int):
