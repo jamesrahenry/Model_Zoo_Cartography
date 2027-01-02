@@ -1,0 +1,129 @@
+{
+ "f5s1_cifar_i0": {
+  "input_norm_cv": 0.2567510534940396,
+  "trained_raw": 0.29404574606869555,
+  "trained_unit_norm": 0.3578818214608178,
+  "init_raw": 0.41152978243903426,
+  "init_unit_norm": 0.016986846441211043
+ },
+ "f5s1_cifar_i1": {
+  "input_norm_cv": 0.25744536242089366,
+  "trained_raw": 0.29446862665251494,
+  "trained_unit_norm": 0.363225247774052,
+  "init_raw": 0.46113316815538935,
+  "init_unit_norm": 0.014422140243758683
+ },
+ "f5s1_cifar_i2": {
+  "input_norm_cv": 0.25699029559599457,
+  "trained_raw": 0.2948187054896107,
+  "trained_unit_norm": 0.3446734421001733,
+  "init_raw": 0.4362749594989453,
+  "init_unit_norm": 0.015484042636146826
+ },
+ "f5s1_fashion_i0": {
+  "input_norm_cv": 0.2738585965464007,
+  "trained_raw": 0.7766776411379285,
+  "trained_unit_norm": 0.7912952484316723,
+  "init_raw": 0.47762359938256854,
+  "init_unit_norm": 0.017807481431743107
+ },
+ "f5s1_fashion_i1": {
+  "input_norm_cv": 0.27557321328404333,
+  "trained_raw": 0.7741667559531428,
+  "trained_unit_norm": 0.8016654720638611,
+  "init_raw": 0.4712114695938103,
+  "init_unit_norm": 0.019802267875531552
+ },
+ "f5s1_fashion_i2": {
+  "input_norm_cv": 0.2751961450211873,
+  "trained_raw": 0.8141588748439819,
+  "trained_unit_norm": 0.8414463828238037,
+  "init_raw": 0.4966655892654809,
+  "init_unit_norm": 0.01722754057934846
+ },
+ "f5s1_gmm_i0": {
+  "input_norm_cv": 0.04412873939453876,
+  "trained_raw": 0.9234760949990647,
+  "trained_unit_norm": 0.9233066261015491,
+  "init_raw": 0.03245165209486441,
+  "init_unit_norm": 0.012083993047929098
+ },
+ "f5s1_gmm_i1": {
+  "input_norm_cv": 0.0439678393613092,
+  "trained_raw": 0.9285132130080832,
+  "trained_unit_norm": 0.9285095971551701,
+  "init_raw": 0.034674075611412634,
+  "init_unit_norm": 0.017664380565390738
+ },
+ "f5s1_gmm_i2": {
+  "input_norm_cv": 0.04412811752951103,
+  "trained_raw": 0.9308216633455966,
+  "trained_unit_norm": 0.9306173628684922,
+  "init_raw": 0.02660784159037013,
+  "init_unit_norm": 0.018760592253400588
+ },
+ "f5s1_hier_i0": {
+  "input_norm_cv": 0.044240033227563556,
+  "trained_raw": 0.929449856950578,
+  "trained_unit_norm": 0.9291651860111484,
+  "init_raw": 0.02715689542201968,
+  "init_unit_norm": 0.013117278486665322
+ },
+ "f5s1_hier_i1": {
+  "input_norm_cv": 0.04429763995368474,
+  "trained_raw": 0.9227187297189107,
+  "trained_unit_norm": 0.9225603245769463,
+  "init_raw": 0.030794956154508845,
+  "init_unit_norm": 0.014236946714517536
+ },
+ "f5s1_hier_i2": {
+  "input_norm_cv": 0.04423275900081818,
+  "trained_raw": 0.9237225255216377,
+  "trained_unit_norm": 0.9236544730889027,
+  "init_raw": 0.029248218328241135,
+  "init_unit_norm": 0.014770371284936966
+ },
+ "f5s1_mnist_i0": {
+  "input_norm_cv": 0.19650026729548775,
+  "trained_raw": 0.795591375235359,
+  "trained_unit_norm": 0.8111909950807008,
+  "init_raw": 0.31648565568005727,
+  "init_unit_norm": 0.016818596326286517
+ },
+ "f5s1_mnist_i1": {
+  "input_norm_cv": 0.19684594800468447,
+  "trained_raw": 0.7947125365320311,
+  "trained_unit_norm": 0.8096274975836397,
+  "init_raw": 0.2948363515251758,
+  "init_unit_norm": 0.01706889268788214
+ },
+ "f5s1_mnist_i2": {
+  "input_norm_cv": 0.19569281787168571,
+  "trained_raw": 0.7445287181181455,
+  "trained_unit_norm": 0.7640875807906816,
+  "init_raw": 0.3376595283093563,
+  "init_unit_norm": 0.017905138483877037
+ },
+ "f5s1_teacher_i0": {
+  "input_norm_cv": 0.04435584777067227,
+  "trained_raw": 0.9002471626812167,
+  "trained_unit_norm": 0.9002357160062752,
+  "init_raw": 0.024424780534684276,
+  "init_unit_norm": 0.0173116008227163
+ },
+ "f5s1_teacher_i1": {
+  "input_norm_cv": 0.04435584777067227,
+  "trained_raw": 0.9066283169073,
+  "trained_unit_norm": 0.9065403780978696,
+  "init_raw": 0.027356449732737778,
+  "init_unit_norm": 0.01675556365398487
+ },
+ "f5s1_teacher_i2": {
+  "input_norm_cv": 0.04435584777067227,
+  "trained_raw": 0.8967695746656688,
+  "trained_unit_norm": 0.8965220224494227,
+  "init_raw": 0.03310017120746486,
+  "init_unit_norm": 0.01511175454246521
+ },
+ "written_utc": "2027-01-02 00:47 UTC"
+}

@@ -32,3 +32,45 @@
 - `census/f5p2_analysis.py`, tested only on throwaway 101-step nets from the driver dry run; no study net has been analysed.
 - Choices fixed now, beyond the preregistration: image tasks draw shared inputs from the test split (CIFAR nets memorise the training split); composition uses 24 random triples per instance; cross-instance pairs match net i with net i of the next instance, on the first one's input; if that neighbour is dropped, Q3 skips the instance and reports it.
 - Cost: about 20 min per instance on the laptop CPU; 18 instances run in parallel after training.
+
+### 2027-01-02 00:50 UTC: stage 1 results (preregistration F5P2)
+Data: `census/f5p2/` (per instance and `verdicts.json`, `posthoc_norm.json`). Nets: `~/rosetta_data/mzc_f5/stage1/` (local only). All 18 instances analysed; 3 of 216 nets excluded by the inclusion rule.
+
+**Failed predictions (first)**
+- **Q1 FAIL.** Trained excess passes everywhere (transport and CCA >= 0.29). But *untrained* transport excess on image tasks is far over the 0.1 limit: CIFAR 0.43-0.46, Fashion 0.47-0.49, MNIST 0.31-0.34 (synthetic tasks about 0.03). Untrained CCA passes (<= 0.09).
+- **Q4 FAIL.** Predicted the image families keep less than GMM after within-class permutation. Means: CIFAR 0.35, teacher 0.59, GMM 0.64, hier 0.67, Fashion 0.78, MNIST 0.84. Only CIFAR is lower.
+- **Q5 FAIL.** In `hier`, permuting within sub-cluster keeps no more than within class (0.621-0.629 vs 0.616-0.625). The likely reason is my task design: the label is the class only, so the nets have no reason to keep sub-clusters. It says little about the metric.
+
+**Passed**
+- Q2: floor formula within 0.016-0.027 of the surrogate in all 18 (limit 0.03; thin on some).
+- Q3: cross-instance excess 0.009-0.068, far under half the within-instance excess.
+- Q6: GMM overlap at k = 10 is 0.998.
+- Q7: composed equals direct (within 0.013); surrogate composed 0.000.
+
+**Twins, held-out transport correlation (trained / untrained)**
+| family | val acc | trained | untrained | overlap k=9 | its floor | overlap k=10 |
+|---|---|---|---|---|---|---|
+| gmm | 0.90 | 0.92 | 0.03 | 0.90 | 0.60 | 0.998 |
+| hier | 0.91 | 0.93 | 0.03 | 0.90 | 0.61 | 0.999 |
+| teacher | 0.88-0.90 | 0.90 | 0.03 | 0.93-0.95 | 0.57-0.59 | 0.997 |
+| mnist | 0.95 | 0.77 | 0.31-0.34 | 0.92 | 0.89 | 1.000 |
+| fashion | 0.84 | 0.78 | 0.47-0.49 | 0.92 | 0.83-0.84 | 1.000 |
+| cifar | 0.32 | 0.30 | 0.43-0.46 | 0.84 | 0.58 | 0.87 |
+
+**Post hoc: why untrained image nets correlate** (`census/f5p2_posthoc_norm.py`)
+Bias-free ReLU nets scale output with input length. Length varies by 20-28% (coefficient of variation) for images and 4% for the synthetic tasks. Dividing activations by input length: untrained transport correlation falls to 0.014-0.020 in all families; trained is unchanged on synthetic tasks and rises slightly on images (CIFAR 0.29 to 0.35).
+
+**What I take from it (for discussion)**
+- A zero floor under permutation is not a zero floor for "nothing was learned". Any input property that every network passes through shows up as similarity. Untrained twins are a necessary second baseline, for the held-out metrics too.
+- On CIFAR, untrained pairs look *more* similar than trained pairs by transport correlation (and by CKA, 0.43 vs 0.17).
+- The F5 overlap's floor ranges from 0.57 to 0.89 across families. MNIST's 0.92 is almost all floor. Raw values cannot be compared across datasets.
+- The sharp k = 10 block appears in five families; CIFAR peaks at 10 without the jump.
+- The Q4 survival numbers for images include the input-length component and have not been recomputed at unit length.
+- CIFAR nets memorise (val about 0.32), so read that row with care.
+
+**Questions to go through together**
+1. Subject of the paper (unchanged from above; these results add input length as a fourth way to be misled).
+2. Should unit-length inputs (or activations) be the standard from here? It would need a new preregistration.
+3. Redo `hier` so sub-clusters matter to the task, or drop it?
+4. Keep CIFAR, or replace the MLP-on-CIFAR setting?
+5. Is stage 2 (1024 x 16) still worth it, and for which question?
